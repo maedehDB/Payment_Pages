@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storyyar - خرید اشتراک</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="payment-styles.css">
+    <link rel="stylesheet" href="card-to-card-styles.css">
+
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <!-- Main Section -->
+            <div id="main-section">
+                <div class="header">
+                    <div class="title-box">
+                        <h1 class="title">Storyyar</h1>
+                        <img src="source/images/Crown.png" alt="Crown Icon"/>
+                    </div>
+                    <p class="subtitle">خرید اشتراک استوری یار مخصوص کاربران داخل ایران</p>
+                </div>
+
+                <div class="subscription-options">
+                    <!-- Subscription options will be loaded dynamically -->
+                </div>
+
+                <div class="buttons">
+                    <button class="btn btn-primary" onclick="showPaymentSection()">ادامه خرید</button>
+                    <button class="btn btn-secondary" onclick="contactSupport()">ارتباط با پشتیبانی</button>
+                </div>
+
+                <div class="card-transfer">
+                    <p>در صورت تمایل می‌توانید <span class="highlight" onclick="showCardToCardSection()" style="cursor: pointer;">کارت به کارت</span> کنید</p>
+                </div>
+
+                <div class="enamad">
+                    <a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=630437&Code=4FLR3y5yXLUhEUbXWsapuxZEhkbE53m7'>
+                        <img src="source/images/ENAMADpng.parspng.com_.png" alt="E-namad" />
+                    </a>
+                </div>
+            </div>
+
+            <!-- Payment Section -->
+            <div id="payment-section" style="display: none;">
+                <div class="payment-card">
+                    <div class="info-box">
+                        <div class="back-link">
+                            <a href="#" onclick="showMainSection()">بازگشت</a>
+                        </div>
+                        <button class="suportBtn" onclick="contactSupport()">پشتیبانی</button>
+                    </div>
+                    <div class="header-payment">
+                        <p class="subtitle-payment">بسته انتخابی شما:</p>
+                    </div>
+                    <div class="selected-container">
+                        <div class="selected-package">               
+                            <div class="package-details" id="packageDetails">
+                                <!-- Package details will be filled by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mobile-input">
+                        <input type="tel" placeholder="لطفا شماره موبایل خود را وارد کنید" id="mobileNumber" maxlength="11">
+                    </div>
+                    <div class="payment-buttons">
+                        <button class="btn btn-primary payment-btn" onclick="processPayment()" id="paymentBtn">
+                            پرداخت <span id="paymentAmount">۰</span> تومان
+                        </button>
+                        <div class="vpn-warning">
+                            <div class="warning-icon">!</div>
+                            <div class="warning-text">قبل از پرداخت از خاموش بودن VPN خود اطمینان حاصل کنید.</div>
+                        </div>   
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card-to-Card Section -->
+            <div id="card-to-card-section" style="display: none;">
+                <div class="back-link">
+                    <a href="#" onclick="showMainSection()">بازگشت</a>
+                </div>
+                <div class="payment-section">
+                    <h2 class="section-title">پرداخت کارت به کارت</h2>
+                    <p class="payment-instructions">
+                        ابتدا مبلغ اشتراک مورد نظر خود را به شماره کارت زیر واریز کنید، سپس رسید را برای پشتیبان‌های ما ارسال کنید.
+                    </p>
+                    <div class="card-info">
+                        <div class="card-number">۱۴۴۲ - ۰۹۷۰ - ۸۶۱۹ - ۶۲۱۹</div>
+                        <p class="card-holder">به نام سهیل فرزانه</p>
+                        <button class="copy-btn" onclick="copyCardNumber()">
+                            <span class="copy-icon">📄</span>
+                            <p>کپی شماره کارت</p>
+                        </button>
+                    </div>
+                </div>
+                <div class="subscriptions-section">
+                    <h2 class="section-title">اشتراک‌ها</h2>
+                    <!-- Subscription options will be loaded dynamically -->
+                </div>
+                <div class="receipt-section">
+                    <p class="receipt-text">ارسال رسید برای</p>
+                    <div class="support-buttons">
+                        <button class="support-btn instagram">
+                            پشتیبانی اینستاگرام
+                        </button>
+                        <button class="support-btn telegram">
+                            پشتیبانی تلگرام
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

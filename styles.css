@@ -1,0 +1,333 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: linear-gradient(to top, #382d80, #5a2bc9 );
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+}
+
+.card {
+    background: transparent;
+    border: 2px solid #6956e53b;
+    border-radius: 50px;
+    padding: 30px;
+    /* box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1); */
+    /* backdrop-filter: blur(10px); */
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.title-box{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+} 
+.title-box img{
+    width: 41px;
+    height: 44px;
+    margin: 0 10px 20px 0;
+}
+.title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.pro-badge {
+    background: #2c3e50;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: 2px solid #2c3e50;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: #ffffff;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.guarantee {
+    font-size: 0.9rem;
+    color: #ffffff;
+    font-weight: 400;
+}
+
+.subscription-options {
+    margin-bottom: 30px;
+}
+
+.subscription-option {
+    background: rgba(0, 0, 0, 0.13);
+    border: 2px solid #6956e5b2;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.subscription-option:hover {
+    border-color: #ffffff;
+    box-shadow: 0 0 40px #ffffff9d;
+}
+
+.subscription-option.selected {
+    border-color: #ffffff;
+    background: linear-gradient(135deg, #00000065 0%, #0000006b 100%);
+    box-shadow: 0 0px 20px rgba(215, 160, 255, 0.623);
+}
+
+.option-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.subscription-title-Box{
+    display: flex;
+    align-items: center;
+}
+.option-info {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex: 1;
+}
+
+.option-info h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+.monthly-price {
+    font-size: 0.9rem;
+    color: #ffffffc9;
+    font-weight: 400;
+}
+
+.price-section {
+    display: flex;
+    align-items: center;
+    /* margin: 0 20px; */
+}
+
+.price-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.discounted-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.original-price {
+    font-size: 16px;
+    color: #ffffffc9;
+    text-decoration: line-through;
+    font-weight: 400;
+}
+
+.discount-badge {
+    text-align: center;
+    background: #e74c3c2b;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1px solid #e74c3c;
+    margin-left: 20px;
+}
+
+.percent{
+    margin-bottom: -5px;
+    font-size: 0.9rem;
+}
+
+.radio-button {
+    position: relative;
+    margin-left: 20px;
+}
+
+.radio-button input[type="radio"] {
+    display: none;
+}
+
+.radio-button label {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #bdc3c7;
+    border-radius: 50%;
+    display: block;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.radio-button input[type="radio"]:checked + label {
+    border-color: #ffffff;
+    background: #ffffff;
+}
+
+.radio-button input[type="radio"]:checked + label::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #582cc4;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    width: 100%;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Vazirmatn', sans-serif;
+}
+
+.btn-primary {
+    background: white;
+    color: #2c3e50;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn-secondary {
+    background: #f8f9fa00;
+    color: #ffffff;
+    border: 2px solid #e9ecef;
+}
+
+.btn-secondary:hover {
+    background: #e9ecef21;
+}
+
+.card-transfer {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.card-transfer p {
+    font-size: 0.9rem;
+    color: #ffffff;
+}
+
+.highlight {
+    color: #7aa8ff;
+    font-weight: 600;
+}
+
+.enamad {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.enamad img{
+    width: 125px;
+    height: 136px;
+}
+
+
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .card {
+        padding: 10px !important;
+        border: none !important;
+    }
+    
+    .title {
+        font-size: 2rem;
+    }
+    .subscription-option{
+        padding: 10px;
+    }
+    .option-content {
+        gap: 15px;
+        text-align: center;
+    }
+    .monthly-price{
+        font-size: 12px !important;
+    }
+    .option-info h3{
+        font-size: 16px;
+    }
+    .discounted-price{
+        font-size: 14px;
+    }
+    .original-price{
+        font-size: 12px;
+    }
+    .discount-badge{
+        font-size: 10px;
+        margin-left: 5px;
+    }
+    .percent {
+        font-size: 10px;
+    }
+    .price-section {
+        margin: 0;
+        justify-content: center;
+    }
+    .radio-button{
+        margin-left: 10px;
+    }
+    .price-info {
+        align-items: center;
+    }
+} 

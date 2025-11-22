@@ -117,11 +117,13 @@ let selectedSubscription = {
       console.error("داده API آرایه نیست:", data);
       return;
     }
+    console.log(`در حال نمایش ${data.length} محصول در بخش اصلی`);
     container.innerHTML = "";
     data.forEach((subscription, index) => {
       const planId = getPlanIdFromTitle(subscription.title);
-      if (!planId) return;
-      const months = getMonthsForPlan(planId);
+      console.log(`محصول ${index + 1}: ${subscription.title} => planId: ${planId}`);
+      // استفاده از duration از API اگر موجود باشد، وگرنه از تابع getMonthsForPlan
+      const months = subscription.duration || subscription.months || getMonthsForPlan(planId);
       const monthlyPrice = Math.round(
         (subscription.discountPrice || subscription.price) / months
       );
@@ -186,17 +188,19 @@ let selectedSubscription = {
       console.error("داده API آرایه نیست:", data);
       return;
     }
+    console.log(`در حال نمایش ${data.length} محصول در بخش کارت به کارت`);
     const title = container.querySelector(".section-title");
     container.innerHTML = "";
     if (title) container.appendChild(title);
     data.forEach((subscription, index) => {
       const planId = getPlanIdFromTitle(subscription.title);
-      if (!planId) return;
-      const months = getMonthsForPlan(planId);
+      // استفاده از duration از API اگر موجود باشد، وگرنه از تابع getMonthsForPlan
+      const months = subscription.duration || subscription.months || getMonthsForPlan(planId);
       const monthlyPrice = Math.round(
         (subscription.discountPrice || subscription.price) / months
       );
-      const isPopular = subscription.title.includes("6 ماهه");
+      // استفاده از فیلد popular از API اگر موجود باشد، وگرنه چک کردن عنوان
+      const isPopular = subscription.popular || subscription.isPopular || subscription.title.includes("6 ماهه");
   
       const subscriptionHTML = `
               <div class="card-subscription-option ${
@@ -237,10 +241,11 @@ let selectedSubscription = {
   
   // Function to get plan ID from title
   function getPlanIdFromTitle(title) {
-    if (title.includes("12 ماهه")) return "1year";
-    if (title.includes("6 ماهه")) return "6months";
-    if (title.includes("1 ماهه")) return "1month";
-    return null;
+    if (title.includes("12 ماهه") || title.includes("یکساله") || title.includes("سالانه")) return "1year";
+    if (title.includes("6 ماهه") || title.includes("شش ماهه")) return "6months";
+    if (title.includes("1 ماهه") || title.includes("یک ماهه") || title.includes("ماهانه")) return "1month";
+    // اگر هیچ الگویی تطابق نداشت، یک ID پیش‌فرض بر اساس عنوان تولید کن
+    return title.replace(/\s+/g, '-').toLowerCase();
   }
   
   // Function to extract discount percentage
@@ -260,6 +265,7 @@ let selectedSubscription = {
       case "1month":
         return 1;
       default:
+        // برای planId های دیگر، سعی کن از عنوان استنباط کنی یا 1 برگردان
         return 1;
     }
   }

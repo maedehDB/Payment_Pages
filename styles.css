@@ -330,4 +330,163 @@ body {
     .price-info {
         align-items: center;
     }
+}
+
+/* Loading Skeleton Styles */
+.subscriptions-loading,
+.card-subscriptions-loading {
+    animation: fadeIn 0.3s ease;
+}
+
+.skeleton-option {
+    background: rgba(0, 0, 0, 0.13);
+    border: 2px solid #6956e5b2;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.skeleton-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 1;
+}
+
+.skeleton-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 25%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.1) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+.skeleton-text-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.skeleton-title {
+    height: 18px;
+    width: 120px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 25%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.1) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+.skeleton-subtitle {
+    height: 14px;
+    width: 160px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 25%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.1) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    animation-delay: 0.1s;
+}
+
+.skeleton-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.skeleton-badge {
+    width: 60px;
+    height: 40px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 25%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.1) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    animation-delay: 0.2s;
+}
+
+.skeleton-price {
+    height: 20px;
+    width: 140px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 25%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.1) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    animation-delay: 0.3s;
+}
+
+/* Card to Card Skeleton */
+.card-skeleton-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+}
+
+.card-skeleton-option .skeleton-text-group {
+    align-items: flex-start;
+}
+
+.card-skeleton-option .skeleton-title {
+    width: 100px;
+}
+
+.card-skeleton-option .skeleton-subtitle {
+    width: 140px;
+}
+
+.card-skeleton-option .skeleton-price {
+    width: 120px;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* Hide loading when content is ready */
+.subscription-options:has(.subscription-option) .subscriptions-loading,
+.subscriptions-section:has(.card-subscription-option) .card-subscriptions-loading {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .skeleton-option {
+        padding: 10px;
+    }
+    
+    .skeleton-left {
+        gap: 10px;
+    }
+    
+    .skeleton-right {
+        gap: 5px;
+        flex-direction: column;
+    }
+    
+    .skeleton-title {
+        width: 80px;
+        height: 16px;
+    }
+    
+    .skeleton-subtitle {
+        width: 100px;
+        height: 12px;
+    }
+    
+    .skeleton-badge {
+        width: 40px;
+        height: 30px;
+    }
+    
+    .skeleton-price {
+        width: 100px;
+        height: 16px;
+    }
 } 

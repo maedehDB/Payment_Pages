@@ -10,6 +10,15 @@
 
 </head>
 <body>
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h2 class="loading-text">در حال انتقال به درگاه پرداخت</h2>
+            <p class="loading-subtext">لطفا صبر کنید...</p>
+        </div>
+    </div>
+
     <div class="container">
         <div class="card">
             <!-- Main Section -->
@@ -23,6 +32,48 @@
                 </div>
 
                 <div class="subscription-options">
+                    <!-- Loading skeleton -->
+                    <div class="subscriptions-loading">
+                        <div class="skeleton-option">
+                            <div class="skeleton-left">
+                                <div class="skeleton-circle"></div>
+                                <div class="skeleton-text-group">
+                                    <div class="skeleton-title"></div>
+                                    <div class="skeleton-subtitle"></div>
+                                </div>
+                            </div>
+                            <div class="skeleton-right">
+                                <div class="skeleton-badge"></div>
+                                <div class="skeleton-price"></div>
+                            </div>
+                        </div>
+                        <div class="skeleton-option">
+                            <div class="skeleton-left">
+                                <div class="skeleton-circle"></div>
+                                <div class="skeleton-text-group">
+                                    <div class="skeleton-title"></div>
+                                    <div class="skeleton-subtitle"></div>
+                                </div>
+                            </div>
+                            <div class="skeleton-right">
+                                <div class="skeleton-badge"></div>
+                                <div class="skeleton-price"></div>
+                            </div>
+                        </div>
+                        <div class="skeleton-option">
+                            <div class="skeleton-left">
+                                <div class="skeleton-circle"></div>
+                                <div class="skeleton-text-group">
+                                    <div class="skeleton-title"></div>
+                                    <div class="skeleton-subtitle"></div>
+                                </div>
+                            </div>
+                            <div class="skeleton-right">
+                                <div class="skeleton-badge"></div>
+                                <div class="skeleton-price"></div>
+                            </div>
+                        </div>
+                    </div>
                     <!-- Subscription options will be loaded dynamically -->
                 </div>
 
@@ -97,6 +148,32 @@
                 </div>
                 <div class="subscriptions-section">
                     <h2 class="section-title">اشتراک‌ها</h2>
+                    <!-- Loading skeleton for card-to-card -->
+                    <div class="card-subscriptions-loading">
+                        <div class="card-skeleton-option">
+                            <div class="skeleton-text-group">
+                                <div class="skeleton-title"></div>
+                                <div class="skeleton-subtitle"></div>
+                            </div>
+                            <div class="skeleton-price"></div>
+                        </div>
+                        <hr/>
+                        <div class="card-skeleton-option">
+                            <div class="skeleton-text-group">
+                                <div class="skeleton-title"></div>
+                                <div class="skeleton-subtitle"></div>
+                            </div>
+                            <div class="skeleton-price"></div>
+                        </div>
+                        <hr/>
+                        <div class="card-skeleton-option">
+                            <div class="skeleton-text-group">
+                                <div class="skeleton-title"></div>
+                                <div class="skeleton-subtitle"></div>
+                            </div>
+                            <div class="skeleton-price"></div>
+                        </div>
+                    </div>
                     <!-- Subscription options will be loaded dynamically -->
                 </div>
                 <div class="receipt-section">

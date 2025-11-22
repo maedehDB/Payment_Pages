@@ -45,6 +45,12 @@ let selectedSubscription = {
     ].filter((container) => container); // Only include existing containers
   
     containers.forEach((container) => {
+      // Show loading skeleton
+      const loadingSkeleton = container.querySelector(".subscriptions-loading, .card-subscriptions-loading");
+      if (loadingSkeleton) {
+        loadingSkeleton.style.display = "block";
+      }
+      
       const priceElements = container.querySelectorAll(
         ".discounted-price, .option-price"
       );
@@ -77,6 +83,7 @@ let selectedSubscription = {
             const planId = getPlanIdFromTitle(defaultOption.title);
             selectedSubscription = {
               plan: planId,
+              productId: defaultOption.id || defaultOption.productId || planId,
               price: defaultOption.discountPrice || defaultOption.price,
               monthly: Math.round(
                 (defaultOption.discountPrice || defaultOption.price) /
@@ -89,6 +96,12 @@ let selectedSubscription = {
         } else {
           console.error("ساختار داده نامعتبر است:", data);
           containers.forEach((container) => {
+            // Hide loading skeletons
+            const loadingSkeleton = container.querySelector(".subscriptions-loading, .card-subscriptions-loading");
+            if (loadingSkeleton) {
+              loadingSkeleton.style.display = "none";
+            }
+            
             container
               .querySelectorAll(".discounted-price, .option-price")
               .forEach((el) => {
@@ -101,6 +114,12 @@ let selectedSubscription = {
       .catch((error) => {
         console.error("خطا در دریافت داده‌ها:", error);
         containers.forEach((container) => {
+          // Hide loading skeletons
+          const loadingSkeleton = container.querySelector(".subscriptions-loading, .card-subscriptions-loading");
+          if (loadingSkeleton) {
+            loadingSkeleton.style.display = "none";
+          }
+          
           container
             .querySelectorAll(".discounted-price, .option-price")
             .forEach((el) => {
@@ -118,10 +137,21 @@ let selectedSubscription = {
       return;
     }
     console.log(`در حال نمایش ${data.length} محصول در بخش اصلی`);
-    container.innerHTML = "";
+    
+    // Hide loading skeleton
+    const loadingSkeleton = container.querySelector(".subscriptions-loading");
+    if (loadingSkeleton) {
+      loadingSkeleton.style.display = "none";
+    }
+    
+    // Remove existing subscription options (but keep loading skeleton)
+    const existingOptions = container.querySelectorAll(".subscription-option");
+    existingOptions.forEach(option => option.remove());
+    
     data.forEach((subscription, index) => {
       const planId = getPlanIdFromTitle(subscription.title);
-      console.log(`محصول ${index + 1}: ${subscription.title} => planId: ${planId}`);
+      const productId = subscription.id || subscription.productId || planId;
+      console.log(`محصول ${index + 1}: ${subscription.title} => planId: ${planId}, productId: ${productId}`);
       // استفاده از duration از API اگر موجود باشد، وگرنه از تابع getMonthsForPlan
       const months = subscription.duration || subscription.months || getMonthsForPlan(planId);
       const monthlyPrice = Math.round(
@@ -132,7 +162,9 @@ let selectedSubscription = {
       const subscriptionHTML = `
               <div class="subscription-option ${
                 index === 1 ? "selected" : ""
-              }" data-plan="${planId}" data-price="${
+              }" data-plan="${planId}" data-product-id="${
+        subscription.id || subscription.productId || planId
+      }" data-price="${
         subscription.discountPrice || subscription.price
       }" data-monthly="${monthlyPrice}">
                   <div class="option-content">
@@ -189,9 +221,20 @@ let selectedSubscription = {
       return;
     }
     console.log(`در حال نمایش ${data.length} محصول در بخش کارت به کارت`);
+    
+    // Hide loading skeleton
+    const loadingSkeleton = container.querySelector(".card-subscriptions-loading");
+    if (loadingSkeleton) {
+      loadingSkeleton.style.display = "none";
+    }
+    
+    // Keep title and loading skeleton, remove only subscription options
     const title = container.querySelector(".section-title");
-    container.innerHTML = "";
-    if (title) container.appendChild(title);
+    const existingOptions = container.querySelectorAll(".card-subscription-option");
+    existingOptions.forEach(option => option.remove());
+    const existingHrs = container.querySelectorAll("hr");
+    existingHrs.forEach(hr => hr.remove());
+    
     data.forEach((subscription, index) => {
       const planId = getPlanIdFromTitle(subscription.title);
       // استفاده از duration از API اگر موجود باشد، وگرنه از تابع getMonthsForPlan
@@ -281,6 +324,7 @@ let selectedSubscription = {
         this.classList.add("selected");
         selectedSubscription = {
           plan: this.dataset.plan,
+          productId: this.dataset.productId,
           price: parseInt(this.dataset.price),
           monthly: parseInt(this.dataset.monthly),
           name: this.querySelector("h3").textContent,
@@ -300,6 +344,7 @@ let selectedSubscription = {
           option.classList.add("selected");
           selectedSubscription = {
             plan: option.dataset.plan,
+            productId: option.dataset.productId,
             price: parseInt(option.dataset.price),
             monthly: parseInt(option.dataset.monthly),
             name: option.querySelector("h3").textContent,
@@ -361,41 +406,83 @@ let selectedSubscription = {
   function processPayment() {
     const mobileNumber = document.getElementById("mobileNumber").value;
     const paymentBtn = document.getElementById("paymentBtn");
+    
+    // Validate mobile number
     if (!mobileNumber || mobileNumber.length < 10) {
       showNotification("لطفا شماره موبایل معتبر وارد کنید", "error");
       document.getElementById("mobileNumber").classList.add("error");
       return;
     }
+    
+    // Show loading state
     paymentBtn.classList.add("loading");
     paymentBtn.disabled = true;
-    setTimeout(() => {
-      paymentBtn.classList.remove("loading");
-      paymentBtn.disabled = false;
-      console.log(
-        selectedSubscription.paymentUrl,
-        "selectedSubscription.paymentUrl"
-      );
-  
-      // Prepare payment data
-      const paymentData = {
-        mobile: mobileNumber,
-        plan: selectedSubscription.plan,
-        price: selectedSubscription.price,
-      };
-  
-      console.log("Processing payment:", {
-        subscription: selectedSubscription,
-        mobileNumber,
+    const originalBtnText = paymentBtn.innerHTML;
+    paymentBtn.innerHTML = '<span class="spinner"></span> در حال پردازش...';
+    
+    // Prepare payment data
+    const paymentData = {
+      mobile: mobileNumber,
+      productId: selectedSubscription.productId || selectedSubscription.plan,
+    };
+    
+    console.log("ارسال درخواست پرداخت:", paymentData);
+    
+    // Send request to API
+    fetch("https://app.storyyar.com/api/v1/transaction/get/url", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(paymentData),
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        console.log("پاسخ API:", data);
+        
+        // Check if URL exists in response
+        let paymentUrl = null;
+        if (data && data.url) {
+          paymentUrl = data.url;
+        } else if (data && data.data && data.data.url) {
+          paymentUrl = data.data.url;
+        }
+        
+        if (paymentUrl) {
+          // Show loading overlay
+          const loadingOverlay = document.getElementById("loadingOverlay");
+          if (loadingOverlay) {
+            loadingOverlay.style.display = "flex";
+          }
+          
+          // Redirect after a short delay to show loading screen
+          setTimeout(() => {
+            window.location.href = paymentUrl;
+          }, 1000);
+        } else {
+          throw new Error("URL پرداخت در پاسخ یافت نشد");
+        }
+      })
+      .catch((error) => {
+        console.error("خطا در پردازش پرداخت:", error);
+        showNotification("خطا در ارتباط با درگاه پرداخت. لطفا دوباره تلاش کنید.", "error");
+        
+        // Hide loading overlay if visible
+        const loadingOverlay = document.getElementById("loadingOverlay");
+        if (loadingOverlay) {
+          loadingOverlay.style.display = "none";
+        }
+        
+        // Reset button state
+        paymentBtn.classList.remove("loading");
+        paymentBtn.disabled = false;
+        paymentBtn.innerHTML = originalBtnText;
       });
-  
-      // Create payment URL with parameters
-      const paymentUrl = selectedSubscription.paymentUrl;
-      const urlParams = new URLSearchParams(paymentData);
-      const fullPaymentUrl = `${paymentUrl}?${urlParams.toString()}`;
-  
-      // Redirect to payment gateway in the same window
-      window.location.href = fullPaymentUrl;
-    }, 2000);
   }
   
   // Copy card number

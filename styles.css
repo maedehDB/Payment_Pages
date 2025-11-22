@@ -89,7 +89,7 @@ body {
     border: 2px solid #6956e5b2;
     border-radius: 15px;
     padding: 20px;
-    margin-bottom: 15px;
+    margin-bottom: 20px;
     cursor: pointer;
     transition: all 0.3s ease;
     position: relative;
@@ -162,16 +162,19 @@ body {
 }
 
 .discount-badge {
+    display: inline-flex;
+    gap: 5px;
+    position: absolute;
+    top: -12px;
+    left: 30%;
     text-align: center;
-    background: #e74c3c2b;
-    color: white;
-    padding: 2px 6px;
-    border-radius: 5px;
+    background: #fecb21fe;
+    color: rgb(0, 0, 0);
+    padding: 2px 7px;
+    border-radius: 20px;
     font-size: 0.8rem;
     font-weight: 600;
     white-space: nowrap;
-    border: 1px solid #e74c3c;
-    margin-left: 20px;
 }
 
 .percent{
@@ -286,8 +289,11 @@ body {
 
 /* Responsive design */
 @media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
     .card {
-        padding: 10px !important;
+        padding: 0 !important;
         border: none !important;
     }
     
@@ -295,17 +301,19 @@ body {
         font-size: 2rem;
     }
     .subscription-option{
-        padding: 10px;
+        padding: 15px 10px;
+        margin-bottom: 15px;
     }
     .option-content {
         gap: 15px;
         text-align: center;
+        position: relative;
     }
     .monthly-price{
         font-size: 12px !important;
     }
     .option-info h3{
-        font-size: 16px;
+        font-size: 14px;
     }
     .discounted-price{
         font-size: 14px;
@@ -314,6 +322,7 @@ body {
         font-size: 12px;
     }
     .discount-badge{
+        top: -25px;
         font-size: 10px;
         margin-left: 5px;
     }

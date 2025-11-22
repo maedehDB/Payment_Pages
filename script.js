@@ -168,6 +168,18 @@ let selectedSubscription = {
         subscription.discountPrice || subscription.price
       }" data-monthly="${monthlyPrice}">
                   <div class="option-content">
+                                            ${
+                            discountPercent > 0
+                              ? `
+                              <div class="discount-badge">
+                                  <p>تخفیف</p>
+                                  <p class="percent">${discountPercent.toLocaleString(
+                                "fa-IR"
+                              )}%</p>
+                              </div>
+                          `
+                              : ""
+                          }
                       <div class="subscription-title-Box">
                           <div class="radio-button">
                               <input type="radio" name="subscription" id="${planId}" value="${planId}" ${
@@ -183,16 +195,6 @@ let selectedSubscription = {
                           </div>
                       </div>
                       <div class="price-section">
-                          ${
-                            discountPercent > 0
-                              ? `
-                              <div class="discount-badge">
-                                  <p class="percent">${discountPercent}%</p>
-                                  <p>OFF</p>
-                              </div>
-                          `
-                              : ""
-                          }
                           <div class="price-info">
                               <span class="discounted-price">${(
                                 subscription.discountPrice || subscription.price
